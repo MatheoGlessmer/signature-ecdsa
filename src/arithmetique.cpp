@@ -91,4 +91,27 @@ namespace znz {
 
     };
 
+    uint64_t exp_rapide(uint64_t a, uint64_t e, uint64_t r){
+
+        if(e == 0) return 1;
+        if(e == 1) return a;
+
+        if(e % 2 == 1) {
+            uint64_t b = exp_rapide((a*a) % r, e/2, r);
+            return a * b % r;
+        } else {
+            uint64_t b = exp_rapide((a*a) % r, e/2, r);
+            return b % r;
+        }
+    };
+
+    uint32_t Groupe::puissance(uint32_t base, uint32_t exp){
+        return (uint32_t) (exp_rapide(
+                (uint64_t) base,
+                (uint64_t) exp,
+                (uint64_t) radical_
+            )
+        );
+    }
+
 }

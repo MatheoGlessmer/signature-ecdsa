@@ -72,4 +72,11 @@ TEST_CASE("x * inv(x) = 1 modulo 67"){
         CHECK(a_f_b == 1);
 }
 
+TEST_CASE("5 puissance 7 modulo 11"){
+        znz::Groupe G = znz::Groupe(11,3);
 
+        uint32_t a = 5;
+        uint32_t b = 7;
+        uint a_exp_b = G.puissance(a,b);
+        CHECK(a_exp_b == 3);
+}

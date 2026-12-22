@@ -73,7 +73,15 @@ namespace znz {
              */
             uint32_t inverse(uint32_t a);
 
-            
+            /**
+             * @brief calcul base^exp dans le groupe cyclique
+             * @param base un élément du groupe qui sert de base à l'exponentiation
+             * @param exp un entiers naturel servant d'exposant
+             * @pre base compris entre 0 et radical - 1
+             * @return c tel que base^exp = c [radical]
+             * @post c compris entre 0 et radical - 1
+             */
+            uint32_t puissance(uint32_t base, uint32_t exp);
     };
 
 }
