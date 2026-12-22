@@ -1,0 +1,94 @@
+
+
+#include <cstdlib>
+#include <stack>
+
+#include "arithmetique.hpp"
+
+namespace znz {
+
+    uint32_t Groupe::somme(uint32_t a, uint32_t b){
+
+        // Trié les entrée permet d'évité le cas où a + b = radical mais on b < radical - a
+        uint32_t c = a < b ? b : a;
+        uint32_t d = a < b ? a : b;
+
+        return c < radical_ - d ? c + d : d - (radical_ - c) ;
+
+    };
+
+    uint32_t Groupe::opposé(uint32_t a){
+
+        return radical_ - a ;
+
+    };
+
+    uint32_t Groupe::produit(uint32_t a, uint32_t b){
+
+        uint64_t grand_a = (uint64_t)a;
+        uint64_t grand_b = (uint64_t)b;
+
+        uint64_t p = (uint64_t)radical_;
+
+        uint64_t prod_ab = grand_a * grand_b;
+        uint64_t prod_ab_mod_p = prod_ab % p;
+
+        uint32_t ab = (uint32_t)prod_ab_mod_p;
+
+        return ab;
+
+    };
+
+    /**
+     * @pre a inversible dans Z/pZ
+     */
+    uint32_t Groupe::inverse(uint32_t a){
+
+        int64_t nombre = (int64_t) radical_;
+                
+
+        int64_t diviseur = (int64_t) a;
+                
+
+        stackQ.push(
+            nombre / diviseur
+        );
+
+        int64_t reste = nombre % diviseur;
+                
+
+        /**
+         * Déssente de l'algoritme d'euclide
+         */
+        while(reste > 1){
+
+            nombre = diviseur;
+            diviseur = reste;
+
+            stackQ.push(
+                nombre / diviseur
+            );
+
+            reste = nombre % diviseur;
+        }
+
+
+        int64_t b_n_moins_1 = 1;
+        int64_t b_n = stackQ.top();
+        stackQ.pop();
+
+        /**
+         * Remonter de l'algoritme de euclide
+         */
+        while(!stackQ.empty()){
+            int64_t b_n_plus_1 = stackQ.top() * b_n + b_n_moins_1;
+            b_n_moins_1 = b_n;
+            b_n = b_n_plus_1;
+            stackQ.pop();
+        }
+
+        return (uint32_t) b_n;
+
+    };
+
+}
