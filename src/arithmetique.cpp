@@ -9,17 +9,17 @@ namespace znz {
 
     uint32_t Groupe::somme(uint32_t a, uint32_t b){
 
-        // Trié les entrée permet d'évité le cas où a + b = radical mais on b < radical - a
+        // Trié les entrée permet d'évité le cas où a + b = ordre mais on b < ordre - a
         uint32_t c = a < b ? b : a;
         uint32_t d = a < b ? a : b;
 
-        return c < radical_ - d ? c + d : d - (radical_ - c) ;
+        return c < ordre_ - d ? c + d : d - (ordre_ - c) ;
 
     };
 
     uint32_t Groupe::opposé(uint32_t a){
 
-        return radical_ - a ;
+        return ordre_ - a ;
 
     };
 
@@ -28,7 +28,7 @@ namespace znz {
         uint64_t grand_a = (uint64_t)a;
         uint64_t grand_b = (uint64_t)b;
 
-        uint64_t p = (uint64_t)radical_;
+        uint64_t p = (uint64_t)ordre_;
 
         uint64_t prod_ab = grand_a * grand_b;
         uint64_t prod_ab_mod_p = prod_ab % p;
@@ -44,9 +44,8 @@ namespace znz {
      */
     uint32_t Groupe::inverse(uint32_t a){
 
-        int64_t nombre = (int64_t) radical_;
-                
-
+        std::stack<int64_t> stackQ;
+        int64_t nombre = (int64_t) ordre_;
         int64_t diviseur = (int64_t) a;
                 
 
@@ -109,7 +108,7 @@ namespace znz {
         return (uint32_t) (exp_rapide(
                 (uint64_t) base,
                 (uint64_t) exp,
-                (uint64_t) radical_
+                (uint64_t) ordre_
             )
         );
     }
