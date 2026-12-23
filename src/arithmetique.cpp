@@ -7,6 +7,14 @@
 
 namespace znz {
 
+    uint32_t Groupe::Ordre(){
+        return ordre_;
+    }
+
+    uint32_t Groupe::Gen(){
+        return generateur_;
+    }
+
     uint32_t Groupe::somme(uint32_t a, uint32_t b){
 
         // Trié les entrée permet d'évité le cas où a + b = ordre mais on b < ordre - a
@@ -17,7 +25,7 @@ namespace znz {
 
     };
 
-    uint32_t Groupe::opposé(uint32_t a){
+    uint32_t Groupe::oppose(uint32_t a){
 
         return ordre_ - a ;
 

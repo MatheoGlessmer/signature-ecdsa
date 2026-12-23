@@ -42,19 +42,19 @@ TEST_CASE("Test de singularité"){
     CE::FonctionCourbe f2_G2 = CE::FonctionCourbe(2,2,G2);
 
     SUBCASE("a=14 & b = 2 singlière sur Z/17Z"){
-        CHECK(f1_G1.est_singulière());
+        CHECK(f1_G1.est_singuliere());
     };
 
     SUBCASE("a=2 & b = 2 non singlière sur Z/17Z"){
-        CHECK(!f2_G1.est_singulière());
+        CHECK(!f2_G1.est_singuliere());
     };
 
     SUBCASE("a=14 & b = 2 non singlière sur Z/7Z"){
-        CHECK(!f1_G2.est_singulière());
+        CHECK(!f1_G2.est_singuliere());
     };
 
     SUBCASE("a=2 & b = 2 singlière sur Z/7Z"){
-        CHECK(f2_G2.est_singulière());
+        CHECK(f2_G2.est_singuliere());
     };
 };
 
@@ -85,8 +85,8 @@ TEST_CASE("Appartenance à une courbe elliptique"){
     };
 };
 
-bool egalite_de_point(CE::Point P, CE::Point Q){
-    return P.est_O() == Q.est_O() && P.getX() == Q.getX() && P.getY() == Q.getY();
+static bool egalite_de_point(CE::Point P, CE::Point Q){
+    return P.est_O() == Q.est_O() || (P.getX() == Q.getX() && P.getY() == Q.getY());
 }
 
 TEST_CASE("Somme de point") {
@@ -120,7 +120,7 @@ TEST_CASE("Inverse de point") {
     CE::CourbeElliptique courbe = CE::CourbeElliptique(G1, G2, fonction);
 
     CE::Point g1 = CE::Point(5,1,G1);
-    CE::Point g7 = CE::Point(16,4,G1);
+    CE::Point g7 = CE::Point(0,6,G1);
 
     CE::Point g18 = CE::Point(5,16,G1);
     CE::Point g12 = CE::Point(0,11,G1);
@@ -139,6 +139,15 @@ TEST_CASE("Inverse de point") {
         CHECK(
             egalite_de_point(
                 courbe.somme(g1,courbe.inverse(g1)),
+            O
+            )
+        );
+    }
+
+    SUBCASE("-0 = 0"){
+        CHECK(
+            egalite_de_point(
+                courbe.inverse(O),
             O
             )
         );

@@ -25,7 +25,7 @@ TEST_CASE("Oppose modulo 67 "){
         znz::Groupe G = znz::Groupe(67,3);
 
         uint32_t a = 3;
-        uint32_t b = G.opposé(a);
+        uint32_t b = G.oppose(a);
         CHECK(b == 64);
 }
 
@@ -33,7 +33,7 @@ TEST_CASE("x + opp(x) = 0 modulo 67 "){
         znz::Groupe G = znz::Groupe(67,3);
 
         uint32_t a = 3;
-        uint32_t b = G.opposé(a);
+        uint32_t b = G.oppose(a);
         uint32_t a_p_b = G.somme(a,b);
         CHECK(a_p_b == 0);
 }

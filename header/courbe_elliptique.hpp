@@ -83,7 +83,7 @@ namespace CE {
              * @return S un bool 
              * @post S == true <=> delta == 0
              */
-            bool est_singulière();
+            bool est_singuliere();
 
             /**
              * @brief permet d'évaluer la valeur de la fonction en un point x
@@ -91,6 +91,8 @@ namespace CE {
              * @post y = x^3 + ax + b
              */
             uint32_t evaluer(uint32_t x);
+
+            uint32_t getA();
 
     };
 
@@ -117,12 +119,12 @@ namespace CE {
 
 
         private:
-            znz::Groupe G1;
-            znz::Groupe G2;
+            znz::Groupe G1_;
+            znz::Groupe G2_;
 
-            FonctionCourbe courbe;
+            FonctionCourbe courbe_;
 
-            Point generateur;
+            Point generateur_;
 
         public:
 
@@ -135,6 +137,8 @@ namespace CE {
              * @pre courbe est non singulière Dans G1
              */
             CourbeElliptique(znz::Groupe G1, znz::Groupe G2, FonctionCourbe courbe);
+
+
 
             /**
              * @brief un prédicat qui indique si un point appartient à la courbe elliptique
@@ -155,6 +159,8 @@ namespace CE {
              * @brief calcul de [k]P dans le groupe
              */
             Point somme_itere(uint32_t k, Point P);
+
+            FonctionCourbe getFonc();
     };
 
 

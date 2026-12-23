@@ -21,9 +21,13 @@ namespace znz {
         private:
             uint32_t ordre_;
             uint32_t generateur_;
+            
 
 
         public:
+
+            uint32_t Ordre();
+            uint32_t Gen();
 
             /**
              * @brief Constructeur de la classe groupe
@@ -47,11 +51,11 @@ namespace znz {
             uint32_t somme(uint32_t a, uint32_t b);
 
             /** 
-             * @brief calcul l'opposé d'un élément du groupe
-             * @param a element dont on veux l'opposé
+             * @brief calcul l'oppose d'un élément du groupe
+             * @param a element dont on veux l'oppose
              * @return b tel que a+b = 0 [ordre]
              */
-            uint32_t opposé(uint32_t a);
+            uint32_t oppose(uint32_t a);
 
             /**
              * @brief calcul le produit de deux élément du groupe considéré donc comme un anneau
@@ -81,6 +85,8 @@ namespace znz {
              * @post c compris entre 0 et ordre - 1
              */
             uint32_t puissance(uint32_t base, uint32_t exp);
+
+            
     };
 
 }
