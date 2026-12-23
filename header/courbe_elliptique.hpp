@@ -21,12 +21,12 @@ namespace CE {
     class Point {
 
         private:
-            uint32_t x;
-            uint32_t y;
+            uint32_t x_;
+            uint32_t y_;
 
-            znz::Groupe G;
+            znz::Groupe G_;
 
-            bool est_O;
+            bool est_O_;
 
         public:
 
@@ -47,8 +47,7 @@ namespace CE {
             uint32_t getX();
             uint32_t getY();
             bool est_O();
-
-            
+            znz::Groupe getGroupe();
 
     };
 
@@ -65,12 +64,12 @@ namespace CE {
     class FonctionCourbe {
 
         private:
-            uint32_t a;
-            uint32_t b;
+            uint32_t a_;
+            uint32_t b_;
 
-            uint32_t delta;
+            uint32_t delta_;
 
-            znz::Groupe G;
+            znz::Groupe G_;
 
         public:
 
