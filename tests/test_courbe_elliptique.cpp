@@ -86,7 +86,13 @@ TEST_CASE("Appartenance à une courbe elliptique"){
 };
 
 static bool egalite_de_point(CE::Point P, CE::Point Q){
-    return P.est_O() == Q.est_O() || (P.getX() == Q.getX() && P.getY() == Q.getY());
+    if(P.est_O()) return Q.est_O();
+    return !Q.est_O() && P.getX() == Q.getX() && P.getY() == Q.getY();
+}
+
+TEST_CASE("Le helper distingue deux points différents"){
+    znz::Groupe G = znz::Groupe(17,5);
+    CHECK(!egalite_de_point(CE::Point(5,1,G), CE::Point(6,3,G)));
 }
 
 TEST_CASE("Somme de point") {

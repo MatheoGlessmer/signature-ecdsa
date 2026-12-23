@@ -7,6 +7,8 @@
 
 namespace znz {
 
+    
+
     uint32_t Groupe::Ordre(){
         return ordre_;
     }
@@ -52,11 +54,16 @@ namespace znz {
      */
     uint32_t Groupe::inverse(uint32_t a){
 
+        //si a == 1 le premier élément le la stack c'est ordre ce qui n'est pas très pertinant car l'algorithme doit 
+        // s'arreté AVANT un reste de 1...
+        if(a == 1) return 1;
+
         std::stack<int64_t> stackQ;
         int64_t nombre = (int64_t) ordre_;
         int64_t diviseur = (int64_t) a;
-                
-
+             
+        int nombre_etape = 1;
+        
         stackQ.push(
             nombre / diviseur
         );
@@ -77,6 +84,7 @@ namespace znz {
             );
 
             reste = nombre % diviseur;
+            nombre_etape++;
         }
 
 
@@ -94,7 +102,7 @@ namespace znz {
             stackQ.pop();
         }
 
-        return (uint32_t) b_n;
+        return nombre_etape % 2 == 1 ? ordre_ - (uint32_t) b_n : (uint32_t) b_n;
 
     };
 
