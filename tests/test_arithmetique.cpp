@@ -36,6 +36,7 @@ TEST_CASE("Oppose modulo 17 "){
     for(uint32_t i = 0; i < p; i++){
         a = i;
         b = G.oppose(a);
+        CHECK(b < p);
         CHECK(G.somme(a,b) == 0);
     }
 }
@@ -75,8 +76,6 @@ TEST_CASE("Inverse modulo 17 "){
     uint32_t b;
 
     for(uint32_t i = 1; i < p; i++){
-        CAPTURE(a);
-        CAPTURE(b);
         a = i;
         b = G.inverse(a);
         CHECK(b < p);

@@ -29,7 +29,7 @@ namespace znz {
 
     uint32_t Groupe::oppose(uint32_t a){
 
-        return ordre_ - a ;
+        return a == 0 ? 0 : ordre_ - a ;
 
     };
 
