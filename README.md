@@ -13,3 +13,13 @@ L'algorithme de cryptographie par courbe elliptique exploite l'arithmétique des
 Une classe *Groupe* contient deux élément un ordre et un élément générateur qui nous servirons plus tard.
 
 ---
+
+# Courbe_Elliptique.hpp
+
+Ce header ajoute un namespace *CE* pour Courbe Elliptique qui implémente trois classes qui nous servent à représenter le groupe induit par un courbe elliptique sur un corps de caractéristique fini première.
+
+Une classe *Point* represente les point de Fp^2 ainsi que le point infini
+Une classe *FonctionCourbe* qui encapsule le polinome de degrès 3 induisant la courbe elliptique
+Une classe *CourbeElliptique* qui représente le groupe des points de la courbe dans Fp^2
+
+---
