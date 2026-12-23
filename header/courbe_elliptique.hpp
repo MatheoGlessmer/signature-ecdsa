@@ -92,9 +92,6 @@ namespace CE {
              */
             uint32_t evaluer(uint32_t x);
 
-            
-
-
     };
 
     /**
