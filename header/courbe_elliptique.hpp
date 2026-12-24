@@ -93,7 +93,7 @@ namespace CE {
             uint32_t evaluer(uint32_t x);
 
             uint32_t getA();
-
+            uint32_t getB();
     };
 
     /**
@@ -124,9 +124,11 @@ namespace CE {
 
             FonctionCourbe courbe_;
 
-            Point generateur_;
+            
 
         public:
+
+            Point generateur_;
 
             /**
              * @brief constructeur valué

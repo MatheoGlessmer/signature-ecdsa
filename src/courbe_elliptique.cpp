@@ -69,6 +69,10 @@ namespace CE {
         return a_;
     }
 
+    uint32_t FonctionCourbe::getB() {
+        return b_;
+    }
+
     /**
      * ======= Courbe Elliptique =======
      */
